@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+:root {
+  --mycap-bg: #F6F2FA;
+  --mycap-surface: #FFFFFF;
+  --mycap-accent: #4B2E83;
+  --mycap-accent-hover: #3D246D;
+  --mycap-accent-secondary: #7D5BA6;
+  --mycap-lavender: #B39DDB;
+  --mycap-selected: #E7E0F3;
+  --mycap-text-primary: #24212B;
+  --mycap-text-secondary: #62566F;
+  --mycap-border: #E7E0F3;
+  --mycap-border-strong: #D4C8EA;
+}
+
+@theme {
+  --font-sans: "Inter", "Noto Sans Malayalam", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-bg: var(--mycap-bg);
+  --color-surface: var(--mycap-surface);
+  --color-accent: var(--mycap-accent);
+  --color-accent-hover: var(--mycap-accent-hover);
+  --color-accent-secondary: var(--mycap-accent-secondary);
+  --color-lavender: var(--mycap-lavender);
+  --color-selected: var(--mycap-selected);
+  --color-ink: var(--mycap-text-primary);
+  --color-muted: var(--mycap-text-secondary);
+  --color-border: var(--mycap-border);
+  --color-border-strong: var(--mycap-border-strong);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--mycap-bg);
+    color: var(--mycap-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--mycap-bg);
+    color: var(--mycap-text-primary);
+  }
+
+  ::selection {
+    background-color: var(--mycap-selected);
+    color: var(--mycap-accent);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
