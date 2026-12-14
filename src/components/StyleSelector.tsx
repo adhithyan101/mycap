@@ -28,7 +28,7 @@ export function StyleSelector({
           <button
             type="button"
             onClick={onClearStyles}
-            className="rounded px-1.5 py-0.5 text-xs font-medium text-accent-secondary transition-colors hover:bg-selected/70 hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="rounded-md px-2 py-0.5 text-xs font-medium text-accent-secondary transition-colors hover:bg-selected/70 hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             Clear
           </button>
@@ -49,9 +49,9 @@ export function StyleSelector({
               aria-pressed={isSelected}
               onClick={() => onToggleStyle(style)}
               className={[
-                'rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                'min-h-[32px] rounded-full border px-3 py-1 text-xs font-medium transition-all duration-150 active:scale-[0.96] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                 isSelected
-                  ? 'border-lavender bg-selected text-accent'
+                  ? 'border-lavender bg-selected text-accent shadow-[0_1px_2px_rgba(75,46,131,0.08)]'
                   : 'border-border bg-surface text-ink hover:border-border-strong hover:bg-bg/80',
               ].join(' ')}
             >

@@ -19,6 +19,7 @@ interface CaptionPreferencesProps {
   errors: ValidationErrors;
   canGenerate: boolean;
   isGenerating: boolean;
+  loadingMessage: string;
   onChange: (next: CaptionPreferencesState) => void;
   onSubmit: () => void;
 }
@@ -28,6 +29,7 @@ export function CaptionPreferences({
   errors,
   canGenerate,
   isGenerating,
+  loadingMessage,
   onChange,
   onSubmit,
 }: CaptionPreferencesProps) {
@@ -69,12 +71,12 @@ export function CaptionPreferences({
       className="flex h-full flex-col"
     >
       <div className="mb-2 flex items-center justify-between">
-        <span className="text-[11px] font-semibold tracking-wider text-muted uppercase">
-          Preferences
+        <span className="text-[11px] font-semibold tracking-[0.09em] text-muted uppercase">
+          Studio Direction
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col justify-between space-y-4 rounded-xl border border-border bg-surface p-4 sm:p-5">
+      <div className="flex flex-1 flex-col justify-between space-y-4 rounded-2xl border border-border-strong/75 bg-surface p-4 shadow-[0_6px_24px_-6px_rgba(33,24,47,0.07),0_1px_3px_rgba(33,24,47,0.04)] sm:p-5">
         <div className="space-y-4">
           {/* Caption Mode */}
           <div>
@@ -109,7 +111,7 @@ export function CaptionPreferences({
                     aria-checked={active}
                     onClick={() => handleModeChange(option.value)}
                     className={[
-                      'rounded-lg border px-3 py-2 text-left transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                      'rounded-xl border px-3.5 py-2.5 text-left transition-all duration-150 active:scale-[0.985] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                       active
                         ? 'border-lavender bg-selected'
                         : 'border-border bg-surface hover:border-border-strong hover:bg-bg/70',
@@ -118,7 +120,7 @@ export function CaptionPreferences({
                     <div className="flex items-center justify-between">
                       <span
                         className={[
-                          'text-xs font-semibold',
+                          'font-display text-xs font-bold',
                           active ? 'text-accent' : 'text-ink',
                         ].join(' ')}
                       >
@@ -126,8 +128,10 @@ export function CaptionPreferences({
                       </span>
                       <span
                         className={[
-                          'h-2 w-2 rounded-full transition-colors',
-                          active ? 'bg-accent' : 'bg-border-strong',
+                          'h-2 w-2 rounded-full transition-transform duration-150',
+                          active
+                            ? 'scale-110 bg-accent'
+                            : 'bg-border-strong',
                         ].join(' ')}
                         aria-hidden="true"
                       />
@@ -148,7 +152,7 @@ export function CaptionPreferences({
 
           {/* Caption Styles (Custom mode) */}
           {preferences.mode === 'custom' && (
-            <div className="space-y-3.5 border-t border-border pt-3.5">
+            <div className="animate-fade-scale space-y-3.5 border-t border-border/80 pt-3.5">
               <StyleSelector
                 selectedStyles={preferences.styles}
                 onToggleStyle={handleToggleStyle}
@@ -157,7 +161,7 @@ export function CaptionPreferences({
               />
 
               {showStyleCombination && (
-                <div>
+                <div className="animate-fade-scale">
                   <span className="mb-1.5 block text-xs font-medium text-ink">
                     Style combination
                   </span>
@@ -189,7 +193,7 @@ export function CaptionPreferences({
                           aria-checked={active}
                           onClick={() => handleCombinationChange(item.value)}
                           className={[
-                            'rounded-lg border px-3 py-1.5 text-left transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                            'rounded-xl border px-3 py-2 text-left transition-all duration-150 active:scale-[0.985] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                             active
                               ? 'border-lavender bg-selected'
                               : 'border-border bg-surface hover:border-border-strong hover:bg-bg/70',
@@ -197,7 +201,7 @@ export function CaptionPreferences({
                         >
                           <div
                             className={[
-                              'text-xs font-medium',
+                              'text-xs font-semibold',
                               active ? 'text-accent' : 'text-ink',
                             ].join(' ')}
                           >
@@ -221,7 +225,7 @@ export function CaptionPreferences({
           )}
 
           {/* Language & Length */}
-          <div className="grid grid-cols-1 gap-3.5 border-t border-border pt-3.5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3.5 border-t border-border/80 pt-3.5 sm:grid-cols-2">
             <div>
               <span className="mb-1.5 block text-xs font-medium text-ink">
                 Language
@@ -229,7 +233,7 @@ export function CaptionPreferences({
               <div
                 role="radiogroup"
                 aria-label="Language"
-                className="grid grid-cols-3 rounded-lg border border-border bg-bg p-0.5"
+                className="grid grid-cols-3 rounded-xl border border-border bg-bg/90 p-1"
               >
                 {CAPTION_LANGUAGES.map((lang) => {
                   const active = preferences.language === lang;
@@ -241,9 +245,9 @@ export function CaptionPreferences({
                       aria-checked={active}
                       onClick={() => update('language', lang)}
                       className={[
-                        'rounded-md px-2 py-1.5 text-xs font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                        'min-h-[32px] rounded-lg px-2 py-1.5 text-xs font-medium transition-all duration-150 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                         active
-                          ? 'bg-selected text-accent ring-1 ring-lavender/70'
+                          ? 'bg-selected text-accent shadow-[0_1px_2px_rgba(75,46,131,0.08)] ring-1 ring-lavender/80'
                           : 'text-muted hover:text-ink',
                       ].join(' ')}
                     >
@@ -261,7 +265,7 @@ export function CaptionPreferences({
               <div
                 role="radiogroup"
                 aria-label="Caption length"
-                className="grid grid-cols-3 rounded-lg border border-border bg-bg p-0.5"
+                className="grid grid-cols-3 rounded-xl border border-border bg-bg/90 p-1"
               >
                 {CAPTION_LENGTHS.map((item) => {
                   const active = preferences.length === item.value;
@@ -274,9 +278,9 @@ export function CaptionPreferences({
                       title={item.hint}
                       onClick={() => update('length', item.value)}
                       className={[
-                        'rounded-md px-2 py-1.5 text-xs font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                        'min-h-[32px] rounded-lg px-2 py-1.5 text-xs font-medium transition-all duration-150 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                         active
-                          ? 'bg-selected text-accent ring-1 ring-lavender/70'
+                          ? 'bg-selected text-accent shadow-[0_1px_2px_rgba(75,46,131,0.08)] ring-1 ring-lavender/80'
                           : 'text-muted hover:text-ink',
                       ].join(' ')}
                     >
@@ -309,7 +313,7 @@ export function CaptionPreferences({
                       aria-checked={active}
                       onClick={() => update('count', count)}
                       className={[
-                        'rounded-lg border py-1.5 text-xs font-medium tabular-nums transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                        'min-h-[36px] rounded-xl border py-1.5 text-xs font-medium tabular-nums transition-all duration-150 active:scale-[0.96] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                         active
                           ? 'border-lavender bg-selected text-accent'
                           : 'border-border bg-surface text-ink hover:border-border-strong hover:bg-bg/70',
@@ -322,7 +326,7 @@ export function CaptionPreferences({
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-4 rounded-lg border border-border bg-bg/55 px-3 py-1.5 sm:col-span-6">
+            <div className="flex min-h-[36px] items-center justify-between gap-4 rounded-xl border border-border bg-bg/60 px-3.5 py-1.5 sm:col-span-6">
               <ToggleRow
                 id="toggle-emojis"
                 label="Emojis"
@@ -344,8 +348,8 @@ export function CaptionPreferences({
           </div>
 
           {/* Custom Instructions */}
-          <div className="border-t border-border pt-3.5">
-            <div className="mb-1 flex items-center justify-between">
+          <div className="border-t border-border/80 pt-3.5">
+            <div className="mb-1.5 flex items-center justify-between">
               <label
                 htmlFor="custom-instructions"
                 className="text-xs font-medium text-ink"
@@ -370,7 +374,7 @@ export function CaptionPreferences({
               rows={2}
               value={preferences.customInstructions}
               onChange={(e) => update('customInstructions', e.target.value)}
-              placeholder="Add context, mood, or details to emphasize..."
+              placeholder="Add context, tone, or details to emphasize..."
               aria-invalid={Boolean(errors.customInstructions)}
               aria-describedby={
                 errors.customInstructions
@@ -378,7 +382,7 @@ export function CaptionPreferences({
                   : undefined
               }
               className={[
-                'w-full resize-none rounded-lg border bg-bg/60 px-3 py-2 text-xs leading-relaxed text-ink placeholder:text-muted/70 transition-colors focus:bg-surface focus:outline-none focus:ring-2 focus:ring-lavender/50',
+                'w-full resize-none rounded-xl border bg-bg/55 px-3.5 py-2.5 text-xs leading-relaxed text-ink placeholder:text-muted/70 transition-colors focus:bg-surface focus:outline-none focus:ring-2 focus:ring-lavender/50',
                 errors.customInstructions
                   ? 'border-red-400 focus:border-red-500'
                   : 'border-border focus:border-accent-secondary',
@@ -403,16 +407,16 @@ export function CaptionPreferences({
             type="submit"
             disabled={!canGenerate || isGenerating}
             className={[
-              'inline-flex w-full items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
+              'font-display inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold tracking-[-0.01em] transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
               !canGenerate && !isGenerating
                 ? 'cursor-not-allowed bg-selected text-muted'
-                : 'bg-accent text-white hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-75',
+                : 'bg-accent text-white hover:-translate-y-px hover:bg-accent-hover hover:shadow-[0_6px_18px_rgba(75,46,131,0.20)] active:translate-y-0 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-85',
             ].join(' ')}
           >
             {isGenerating ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                <span>Generating captions...</span>
+                <span>{loadingMessage}</span>
               </>
             ) : (
               <span>Generate captions</span>
@@ -447,7 +451,7 @@ function ToggleRow({ id, label, checked, onToggle }: ToggleRowProps) {
         aria-checked={checked}
         onClick={onToggle}
         className={[
-          'relative inline-flex h-[18px] w-8 shrink-0 items-center rounded-full border transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1',
+          'relative inline-flex h-[20px] w-9 shrink-0 items-center rounded-full border transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1',
           checked
             ? 'border-accent bg-accent'
             : 'border-border-strong bg-selected',
@@ -455,7 +459,7 @@ function ToggleRow({ id, label, checked, onToggle }: ToggleRowProps) {
       >
         <span
           className={[
-            'inline-block h-3 w-3 rounded-full bg-white transition-transform duration-150',
+            'inline-block h-3.5 w-3.5 rounded-full bg-white shadow-2xs transition-transform duration-150',
             checked ? 'translate-x-4' : 'translate-x-0.5',
           ].join(' ')}
         />

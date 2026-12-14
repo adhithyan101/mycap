@@ -8,11 +8,11 @@ export function Footer({
   githubUrl = 'https://github.com/adhithyan101/mycap',
 }: FooterProps) {
   return (
-    <footer className="border-t border-border bg-bg">
+    <footer className="relative z-10 border-t border-border/80 bg-bg/75 backdrop-blur-xs">
       <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <p className="flex items-baseline gap-1.5">
-          <span className="font-display text-sm font-bold tracking-[-0.03em] text-accent">
-            mycap<span className="text-accent-secondary">.</span>
+        <p className="flex items-baseline gap-2">
+          <span className="font-display text-sm font-extrabold tracking-[-0.04em] text-ink">
+            mycap<span className="text-accent">.</span>
           </span>
           <span className="text-border-strong" aria-hidden="true">
             —
@@ -24,7 +24,7 @@ export function Footer({
           href={githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex w-fit items-center gap-1 rounded-md px-2 py-1 font-medium text-muted transition-colors hover:bg-selected/60 hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="inline-flex w-fit items-center gap-1 rounded-full px-2.5 py-1 font-medium text-muted transition-colors duration-150 hover:bg-selected/70 hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <span>GitHub</span>
           <ArrowUpRight className="h-3 w-3" aria-hidden="true" />

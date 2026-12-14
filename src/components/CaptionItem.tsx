@@ -25,35 +25,38 @@ export function CaptionItem({ caption, index }: CaptionItemProps) {
   };
 
   return (
-    <li className="group flex flex-col gap-3 px-4 py-3.5 transition-colors duration-150 hover:bg-selected/20 sm:flex-row sm:items-start sm:justify-between sm:gap-6 sm:px-5">
+    <li
+      style={{ animationDelay: `${Math.min(index * 45, 450)}ms` }}
+      className="animate-caption-in group flex flex-col gap-3 border-l-2 border-l-transparent px-4 py-4 transition-colors duration-150 hover:border-l-lavender hover:bg-selected/20 sm:flex-row sm:items-start sm:justify-between sm:gap-6 sm:px-6 sm:py-4.5"
+    >
       <div className="min-w-0 flex-1">
-        <div className="mb-1.5 flex items-center gap-2">
-          <span className="text-[11px] font-medium tabular-nums text-muted">
+        <div className="mb-2 flex items-center gap-2">
+          <span className="text-[11px] font-semibold tabular-nums text-muted/80">
             {String(index + 1).padStart(2, '0')}
           </span>
           <span className="text-border-strong" aria-hidden="true">
-            /
+            ·
           </span>
-          <span className="inline-block rounded-md bg-bg px-2 py-0.5 text-[11px] font-medium text-accent-secondary ring-1 ring-border">
+          <span className="inline-block rounded-full bg-bg px-2.5 py-0.5 text-[11px] font-medium text-accent-secondary ring-1 ring-border">
             {caption.style}
           </span>
         </div>
 
-        <p className="whitespace-pre-line text-[15px] leading-relaxed text-ink">
+        <p className="whitespace-pre-line text-[15.5px] leading-[1.65] text-ink sm:text-base">
           {caption.text}
         </p>
       </div>
 
-      <div className="flex shrink-0 items-center sm:pt-0.5">
+      <div className="flex shrink-0 items-center sm:pt-1">
         <button
           type="button"
           onClick={() => void handleCopy()}
           aria-label={copied ? 'Caption copied' : 'Copy caption'}
           className={[
-            'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+            'inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-all duration-150 active:scale-[0.96] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent',
             copied
-              ? 'border-lavender bg-selected text-accent'
-              : 'border-border bg-surface text-muted hover:border-lavender hover:bg-selected/50 hover:text-accent',
+              ? 'animate-copy-pop border-lavender bg-selected text-accent'
+              : 'border-border bg-surface text-muted hover:border-lavender hover:bg-selected/55 hover:text-accent',
           ].join(' ')}
         >
           {copied ? (

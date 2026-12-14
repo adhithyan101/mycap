@@ -8,6 +8,7 @@ interface CaptionResultsProps {
   sectionRef?: RefObject<HTMLElement | null>;
   captions: GeneratedCaption[];
   isLoading: boolean;
+  loadingMessage: string;
   error: string | null;
   canRegenerate: boolean;
   onRegenerate: () => void;
@@ -17,6 +18,7 @@ export function CaptionResults({
   sectionRef,
   captions,
   isLoading,
+  loadingMessage,
   error,
   canRegenerate,
   onRegenerate,
@@ -47,15 +49,18 @@ export function CaptionResults({
       ref={sectionRef}
       aria-label="Generated captions"
       aria-live="polite"
-      className="mt-8 scroll-mt-4 border-t border-border pt-7"
+      className="mt-9 scroll-mt-4 border-t border-border/80 pt-7"
     >
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <h2 className="font-display text-lg font-bold tracking-tight text-accent">
-            Results
+        <div className="flex flex-wrap items-baseline gap-2.5">
+          <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-ink sm:text-xl">
+            Generated{' '}
+            <span className="font-editorial text-[24px] font-normal italic text-accent sm:text-[26px]">
+              captions
+            </span>
           </h2>
           {captions.length > 0 && !isLoading && (
-            <span className="rounded-md bg-selected px-2 py-0.5 text-[11px] font-medium tabular-nums text-accent">
+            <span className="rounded-full bg-selected px-2.5 py-0.5 text-[11px] font-medium tabular-nums text-accent">
               {captions.length} {captions.length === 1 ? 'caption' : 'captions'}
             </span>
           )}
@@ -67,7 +72,7 @@ export function CaptionResults({
               <button
                 type="button"
                 onClick={onRegenerate}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors duration-150 hover:border-lavender hover:bg-selected/50 hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 py-1.5 text-xs font-medium text-ink transition-all duration-150 hover:border-lavender hover:bg-selected/55 hover:text-accent active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <RefreshCw
                   className="h-3.5 w-3.5 text-accent-secondary"
@@ -82,10 +87,10 @@ export function CaptionResults({
                 type="button"
                 onClick={() => void handleCopyAll()}
                 className={[
-                  'inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                  'inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-medium transition-all duration-150 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                   copiedAll
-                    ? 'border-lavender bg-selected text-accent'
-                    : 'border-border bg-surface text-ink hover:border-lavender hover:bg-selected/50 hover:text-accent',
+                    ? 'animate-copy-pop border-lavender bg-selected text-accent'
+                    : 'border-border bg-surface text-ink hover:border-lavender hover:bg-selected/55 hover:text-accent',
                 ].join(' ')}
               >
                 {copiedAll ? (
@@ -111,20 +116,29 @@ export function CaptionResults({
       {/* Loading State */}
       {isLoading && (
         <div
-          className="overflow-hidden rounded-xl border border-border bg-surface"
+          className="animate-fade-scale overflow-hidden rounded-2xl border border-border-strong/75 bg-surface shadow-[0_6px_24px_-6px_rgba(33,24,47,0.07),0_1px_3px_rgba(33,24,47,0.04)]"
           role="status"
         >
-          <span className="sr-only">Generating captions...</span>
+          <div className="flex items-center gap-2.5 border-b border-border bg-bg/50 px-5 py-3">
+            <span
+              className="h-2 w-2 animate-pulse rounded-full bg-accent"
+              aria-hidden="true"
+            />
+            <span className="text-xs font-medium text-accent">
+              {loadingMessage}
+            </span>
+          </div>
+
           <ul className="divide-y divide-border">
             {Array.from({ length: 4 }).map((_, idx) => (
-              <li key={idx} className="px-4 py-3.5 sm:px-5">
-                <div className="mb-2 flex items-center gap-2">
+              <li key={idx} className="px-5 py-4 sm:px-6">
+                <div className="mb-2.5 flex items-center gap-2">
                   <div className="h-3 w-5 animate-pulse rounded bg-selected" />
-                  <div className="h-4 w-20 animate-pulse rounded-md bg-bg ring-1 ring-border" />
+                  <div className="h-4 w-20 animate-pulse rounded-full bg-bg ring-1 ring-border" />
                 </div>
-                <div className="space-y-1.5">
+                <div className="space-y-2">
                   <div className="h-4 w-4/5 animate-pulse rounded bg-selected/75" />
-                  <div className="h-4 w-2/5 animate-pulse rounded bg-selected/50" />
+                  <div className="h-4 w-2/5 animate-pulse rounded bg-selected/45" />
                 </div>
               </li>
             ))}
@@ -136,7 +150,7 @@ export function CaptionResults({
       {!isLoading && error && (
         <div
           role="alert"
-          className="flex flex-col items-start justify-between gap-4 rounded-xl border border-red-200 bg-red-50/70 p-4 sm:flex-row sm:items-center sm:px-5"
+          className="animate-fade-scale flex flex-col items-start justify-between gap-4 rounded-2xl border border-red-200 bg-red-50/75 p-4 sm:flex-row sm:items-center sm:px-5"
         >
           <div className="flex items-start gap-3">
             <AlertCircle
@@ -155,7 +169,7 @@ export function CaptionResults({
             <button
               type="button"
               onClick={onRegenerate}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-red-200 bg-surface px-3 py-1.5 text-xs font-medium text-red-700 transition-colors hover:bg-red-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-lg border border-red-200 bg-surface px-3 py-1.5 text-xs font-medium text-red-700 transition-colors hover:bg-red-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Try again</span>
@@ -164,32 +178,46 @@ export function CaptionResults({
         </div>
       )}
 
-      {/* Compact Empty State */}
+      {/* Editorial Empty State */}
       {!isLoading && !error && captions.length === 0 && (
-        <div className="flex flex-col items-start justify-between gap-2 rounded-xl border border-dashed border-border bg-surface/85 px-4 py-4 sm:flex-row sm:items-center sm:px-5">
-          <div className="flex items-center gap-2.5">
+        <div className="flex flex-col justify-between gap-4 rounded-2xl border border-dashed border-border-strong/85 bg-surface/95 px-5 py-5 shadow-[0_4px_18px_-6px_rgba(33,24,47,0.05)] sm:flex-row sm:items-center sm:px-6">
+          <div className="flex items-start gap-3.5 sm:items-center">
             <span
-              className="h-2 w-2 shrink-0 rounded-full bg-lavender"
               aria-hidden="true"
-            />
-            <p className="text-xs font-medium text-ink">
-              Ready when you are
-            </p>
-            <span className="hidden text-xs text-muted sm:inline">
-              — upload a photo and click &ldquo;Generate captions&rdquo; to
-              get tailored AI captions.
+              className="font-editorial text-3xl leading-none text-lavender select-none"
+            >
+              &ldquo;
             </span>
+            <div>
+              <p className="font-display text-xs font-semibold text-ink sm:text-sm">
+                Your caption sheet starts here
+              </p>
+              <p className="mt-0.5 text-xs text-muted">
+                Place a photo on the canvas, set your direction, and generate
+                tailored captions.
+              </p>
+            </div>
           </div>
-          <p className="text-xs text-muted sm:hidden">
-            Upload a photo and click &ldquo;Generate captions&rdquo; to get
-            tailored AI captions.
-          </p>
+
+          <div
+            aria-hidden="true"
+            className="flex flex-wrap items-center gap-1.5"
+          >
+            {['Aesthetic', 'Malayalam', 'Manglish', 'Funny'].map((tag) => (
+              <span
+                key={tag}
+                className="rounded-full border border-border bg-bg/80 px-2.5 py-0.5 text-[11px] font-medium text-muted"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
         </div>
       )}
 
       {/* Results List */}
       {!isLoading && !error && captions.length > 0 && (
-        <div className="overflow-hidden rounded-xl border border-border bg-surface">
+        <div className="overflow-hidden rounded-2xl border border-border-strong/75 bg-surface shadow-[0_6px_24px_-6px_rgba(33,24,47,0.07),0_1px_3px_rgba(33,24,47,0.04)]">
           <ul className="divide-y divide-border">
             {captions.map((caption, index) => (
               <CaptionItem key={caption.id} caption={caption} index={index} />
