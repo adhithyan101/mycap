@@ -4,7 +4,9 @@ interface HeaderProps {
   githubUrl?: string;
 }
 
-export function Header({ githubUrl = 'https://github.com' }: HeaderProps) {
+export function Header({
+  githubUrl = 'https://github.com/adhithyan101/mycap',
+}: HeaderProps) {
   return (
     <header className="border-b border-border bg-bg">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">

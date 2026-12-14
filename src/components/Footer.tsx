@@ -4,7 +4,9 @@ interface FooterProps {
   githubUrl?: string;
 }
 
-export function Footer({ githubUrl = 'https://github.com' }: FooterProps) {
+export function Footer({
+  githubUrl = 'https://github.com/adhithyan101/mycap',
+}: FooterProps) {
   return (
     <footer className="border-t border-border bg-bg">
       <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
