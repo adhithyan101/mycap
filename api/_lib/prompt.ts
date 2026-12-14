@@ -3,7 +3,7 @@ import {
   type CaptionLanguage,
   type CaptionLength,
   type ValidatedPreferences,
-} from './validation';
+} from './validation.js';
 
 function getLanguageGuidance(language: CaptionLanguage): string {
   switch (language) {

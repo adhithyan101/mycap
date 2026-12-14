@@ -6,8 +6,8 @@ import {
   Type,
   type ThinkingConfig,
 } from '@google/genai';
-import { buildCaptionPrompt, buildCaptionSystemInstruction } from './prompt';
-import type { ValidatedGeneratePayload } from './validation';
+import { buildCaptionPrompt, buildCaptionSystemInstruction } from './prompt.js';
+import type { ValidatedGeneratePayload } from './validation.js';
 
 export const DEFAULT_GEMINI_MODEL = 'gemini-3.1-flash-lite';
 const GEMINI_TIMEOUT_MS = 60_000;

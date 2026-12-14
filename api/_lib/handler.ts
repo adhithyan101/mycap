@@ -1,10 +1,10 @@
-import { GeminiServiceError, generateCaptionsWithGemini } from './gemini';
-import { checkGenerationRateLimit, extractClientIp } from './rateLimit';
+import { GeminiServiceError, generateCaptionsWithGemini } from './gemini.js';
+import { checkGenerationRateLimit, extractClientIp } from './rateLimit.js';
 import {
   MAX_REQUEST_BYTES,
   RequestValidationError,
   validateGeneratePayload,
-} from './validation';
+} from './validation.js';
 
 function jsonResponse(
   body: Record<string, unknown>,

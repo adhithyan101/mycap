@@ -1,4 +1,4 @@
-import { handleGenerateRequest } from './_lib/handler';
+import { handleGenerateRequest } from './_lib/handler.js';
 
 export const maxDuration = 60;
 

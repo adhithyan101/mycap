@@ -2,8 +2,8 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
-import { handleGenerateRequest } from './api/_lib/handler';
-import { MAX_REQUEST_BYTES } from './api/_lib/validation';
+import { handleGenerateRequest } from './api/_lib/handler.js';
+import { MAX_REQUEST_BYTES } from './api/_lib/validation.js';
 
 function readNodeRequestBody(req: IncomingMessage): Promise<Buffer> {
   return new Promise((resolve, reject) => {
